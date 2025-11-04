@@ -506,6 +506,20 @@ class YouTubeMusicClient:
 
         return None
 
+    def _generate_sapisid_hash(self) -> str:
+        """Generate SAPISID hash for YouTube Music authorization"""
+        timestamp = int(time.time())
+        origin = "https://music.youtube.com"
+
+        # Create the hash string: timestamp + " " + SAPISID + " " + origin
+        hash_string = f"{timestamp} {self.sapisid} {origin}"
+
+        # Generate SHA1 hash
+        hash_digest = hashlib.sha1(hash_string.encode()).hexdigest()
+
+        # Return in the format: SAPISIDHASH timestamp_hash
+        return f"SAPISIDHASH {timestamp}_{hash_digest}"
+
     def _add_single_song_to_playlist(self, playlist_id: str, video_id: str) -> bool:
         """Add a single song to playlist using YouTube Music API"""
         try:
